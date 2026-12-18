@@ -7579,6 +7579,9 @@ object_str(PyObject *self)
     return f(self);
 }
 
+#ifdef USE_YK
+__attribute__((yk_indirect_inline))
+#endif
 static PyObject *
 object_richcompare(PyObject *self, PyObject *other, int op)
 {
@@ -7623,6 +7626,9 @@ object_richcompare(PyObject *self, PyObject *other, int op)
     return res;
 }
 
+#ifdef USE_YK
+__attribute__((yk_indirect_inline))
+#endif
 PyObject*
 _Py_BaseObject_RichCompare(PyObject* self, PyObject* other, int op)
 {

@@ -1056,18 +1056,33 @@ do_richcompare(PyThreadState *tstate, PyObject *v, PyObject *w, int op)
         PyType_IsSubtype(Py_TYPE(w), Py_TYPE(v)) &&
         (f = Py_TYPE(w)->tp_richcompare) != NULL) {
         checked_reverse_op = 1;
+        #ifdef USE_YK
+        if (!yk_is_interpreting()) {
+            yk_promote(f);
+        }
+        #endif
         res = (*f)(w, v, _Py_SwappedOp[op]);
         if (res != Py_NotImplemented)
             return res;
         Py_DECREF(res);
     }
     if ((f = Py_TYPE(v)->tp_richcompare) != NULL) {
+        #ifdef USE_YK
+        if (!yk_is_interpreting()) {
+            yk_promote(f);
+        }
+        #endif
         res = (*f)(v, w, op);
         if (res != Py_NotImplemented)
             return res;
         Py_DECREF(res);
     }
     if (!checked_reverse_op && (f = Py_TYPE(w)->tp_richcompare) != NULL) {
+        #ifdef USE_YK
+        if (!yk_is_interpreting()) {
+            yk_promote(f);
+        }
+        #endif
         res = (*f)(w, v, _Py_SwappedOp[op]);
         if (res != Py_NotImplemented)
             return res;
